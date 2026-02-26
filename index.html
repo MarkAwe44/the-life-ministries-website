@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Life Ministries (TLM) - A Catholic lay ministry proclaiming Jesus Christ as The Life through The Word and The Spirit. Colossians 3:4">
+  <meta name="keywords" content="The Life Ministries, TLM, Jesus is our Life, Catholic ministry, evangelization, Colossians 3:4">
+  <meta property="og:title" content="The Life Ministries - Jesus is our Life">
+  <meta property="og:description" content="A Word and Spirit-based Catholic lay ministry with a global mandate to proclaim Jesus Christ as The Life.">
+  <meta property="og:image" content="assets/logo.png">
+  <meta property="og:type" content="website">
+  <title>The Life Ministries — Jesus is our Life (Colossians 3:4)</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* ══════════════════════════════════════ */
+    /*  RESET & BASE                         */
+    /* ══════════════════════════════════════ */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #050e1f;
+      color: #c8d0e6;
+      font-family: 'EB Garamond', Georgia, serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: rgba(218,165,32,0.3); color: #fff; }
+    a { text-decoration: none; color: inherit; transition: color 0.3s; }
+    img { max-width: 100%; height: auto; }
+
+    /* ══════════════════════════════════════ */
+    /*  CSS VARIABLES                        */
+    /* ══════════════════════════════════════ */
+    :root {
+      --gold: #daa520;
+      --gold-light: #f5d36e;
+      --gold-dim: #b8860b;
+      --deep-blue: #0a1f3d;
+      --mid-blue: #0d2847;
+      --royal-blue: #1a4b8c;
+      --text-light: #e8d5a3;
+      --text-body: rgba(200,210,230,0.8);
+      --text-muted: rgba(200,210,230,0.5);
+    }
+
+    /* ══════════════════════════════════════ */
+    /*  SCROLL ANIMATIONS                    */
+    /* ══════════════════════════════════════ */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-in.d1 { transition-delay: 0.1s; }
+    .fade-in.d2 { transition-delay: 0.2s; }
+    .fade-in.d3 { transition-delay: 0.3s; }
+    .fade-in.d4 { transition-delay: 0.4s; }
+    .fade-in.d5 { transition-delay: 0.5s; }
+    .fade-in.d6 { transition-delay: 0.6s; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateY(0); opacity: 1; }
+      50% { transform: translateY(8px); opacity: 0.3; }
+    }
+
+    /* ══════════════════════════════════════ */
+    /*  NAVIGATION                           */
+    /* ══════════════════════════════════════ */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 18px 0;
+      transition: all 0.4s ease;
+    }
+    .nav.scrolled {
+      background: rgba(10,20,45,0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(218,165,32,0.12);
+      padding: 10px 0;
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .nav-brand img {
+      width: 44px; height: 48px; object-fit: contain;
+    }
+    .nav-brand-text h1 {
+      font-family: 'Cinzel', serif; font-weight: 700;
+      font-size: 15px; color: var(--gold); letter-spacing: 2px;
+      line-height: 1.2;
+    }
+    .nav-brand-text span {
+      font-family: 'Cinzel', serif; font-size: 9px;
+      color: rgba(218,165,32,0.55); letter-spacing: 3px;
+    }
+    .nav-links {
+      display: flex; gap: 24px; flex-wrap: wrap; justify-content: flex-end;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Lora', serif; font-size: 13px;
+      color: rgba(220,220,240,0.75); letter-spacing: 1px;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* Mobile menu */
+    .mobile-toggle {
+      display: none; background: none; border: none;
+      color: var(--gold); font-size: 24px; cursor: pointer;
+    }
+    @media (max-width: 768px) {
+      .mobile-toggle { display: block; }
+      .nav-links {
+        display: none; flex-direction: column;
+        position: absolute; top: 100%; left: 0; right: 0;
+        background: rgba(10,20,45,0.98); padding: 20px 24px;
+        border-bottom: 1px solid rgba(218,165,32,0.1);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 8px 0; font-size: 15px; }
+    }
+
+    /* ══════════════════════════════════════ */
+    /*  SECTION COMMON                       */
+    /* ══════════════════════════════════════ */
+    .section { padding: 100px 24px; position: relative; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .container-sm { max-width: 860px; margin: 0 auto; }
+
+    .section-header { text-align: center; margin-bottom: 50px; }
+    .section-label {
+      font-family: 'Lora', serif; font-size: 13px;
+      color: var(--gold); letter-spacing: 5px;
+      text-transform: uppercase; margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Cinzel', serif; font-weight: 700;
+      font-size: clamp(26px, 4vw, 42px);
+      color: var(--text-light); letter-spacing: 2px;
+    }
+    .section-divider {
+      width: 80px; height: 2px; background: var(--gold);
+      margin: 20px auto 0; opacity: 0.5;
+    }
+
+    .gold-gradient { background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 40%, #c8961e 100%); }
+
+    /* ══════════════════════════════════════ */
+    /*  HERO                                 */
+    /* ══════════════════════════════════════ */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center;
+      justify-content: center; text-align: center;
+      background: linear-gradient(170deg, #050e1f 0%, var(--deep-blue) 40%, var(--mid-blue) 70%, #071a33 100%);
+      position: relative; overflow: hidden;
+    }
+    .hero-glow {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 800px; height: 800px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(218,165,32,0.06) 0%, transparent 70%);
+      filter: blur(60px); pointer-events: none;
+    }
+    .hero-circle {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 600px; border-radius: 50%;
+      border: 1px solid rgba(70,140,220,0.06); pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 10; padding: 0 24px; max-width: 900px; }
+    .hero-logo {
+      width: clamp(130px, 18vw, 190px); margin-bottom: 20px;
+      filter: drop-shadow(0 4px 20px rgba(218,165,32,0.2));
+      opacity: 0; animation: fadeSlideUp 1s ease 0.3s forwards;
+    }
+    .hero-title {
+      font-family: 'Cinzel', serif; font-weight: 900;
+      font-size: clamp(36px, 6vw, 78px); letter-spacing: 4px; line-height: 1.1;
+      background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 40%, #c8961e 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 2px 12px rgba(218,165,32,0.25));
+      opacity: 0; animation: fadeSlideUp 1s ease 0.6s forwards;
+    }
+    .hero-line {
+      width: 200px; height: 2px; margin: 20px auto;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0; animation: fadeSlideUp 1s ease 0.9s forwards;
+    }
+    .hero-tagline {
+      font-family: 'EB Garamond', serif; font-style: italic;
+      font-size: clamp(18px, 2.5vw, 28px); color: var(--text-light);
+      letter-spacing: 1px;
+      opacity: 0; animation: fadeSlideUp 1s ease 0.9s forwards;
+    }
+    .hero-ref {
+      font-family: 'Lora', serif; font-size: 15px;
+      color: rgba(218,165,32,0.5); letter-spacing: 3px;
+      margin-top: 10px;
+      opacity: 0; animation: fadeSlideUp 1s ease 1s forwards;
+    }
+    .hero-pillars {
+      font-family: 'Lora', serif; font-size: 14px;
+      color: rgba(180,200,230,0.55); letter-spacing: 4px;
+      text-transform: uppercase; margin-top: 32px;
+      opacity: 0; animation: fadeSlideUp 1s ease 1.2s forwards;
+    }
+    .hero-catholic {
+      font-family: 'Lora', serif; font-size: 12px;
+      color: rgba(180,200,230,0.35); letter-spacing: 2px; margin-top: 8px;
+      opacity: 0; animation: fadeSlideUp 1s ease 1.3s forwards;
+    }
+    .hero-buttons {
+      margin-top: 40px; display: flex; gap: 14px;
+      justify-content: center; flex-wrap: wrap;
+      opacity: 0; animation: fadeSlideUp 1s ease 1.5s forwards;
+    }
+    .btn {
+      padding: 13px 32px; font-family: 'Cinzel', serif;
+      font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+      transition: all 0.3s; cursor: pointer; display: inline-block;
+    }
+    .btn-outline {
+      border: 2px solid var(--gold); color: var(--gold);
+      background: transparent;
+    }
+    .btn-outline:hover {
+      background: var(--gold); color: var(--deep-blue);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #c8961e);
+      color: var(--deep-blue); font-weight: 700; border: none;
+    }
+    .btn-gold:hover { filter: brightness(1.15); }
+
+    .hero-socials {
+      margin-top: 30px; display: flex; gap: 20px; justify-content: center;
+      opacity: 0; animation: fadeSlideUp 1s ease 1.7s forwards;
+    }
+    .hero-socials a { color: rgba(218,165,32,0.5); transition: color 0.3s; }
+    .hero-socials a:hover { color: var(--gold); }
+
+    .scroll-indicator {
+      position: absolute; bottom: 40px; left: 50%;
+      transform: translateX(-50%);
+      opacity: 0; animation: fadeSlideUp 1s ease 2.2s forwards;
+    }
+    .scroll-mouse {
+      width: 24px; height: 40px; border-radius: 12px;
+      border: 2px solid rgba(218,165,32,0.25);
+      display: flex; align-items: flex-start; justify-content: center;
+      padding-top: 6px;
+    }
+    .scroll-dot {
+      width: 3px; height: 8px; border-radius: 2px;
+      background: var(--gold);
+      animation: scrollBounce 2s ease infinite;
+    }
+
+    /* ══════════════════════════════════════ */
+    /*  ABOUT                                */
+    /* ══════════════════════════════════════ */
+    .about { background: linear-gradient(180deg, #071a33 0%, var(--deep-blue) 50%, var(--mid-blue) 100%); }
+    .about-text {
+      font-size: 20px; line-height: 1.9; color: var(--text-body);
+      text-align: center; max-width: 780px; margin: 0 auto 28px;
+    }
+    .about-text strong { color: var(--gold); }
+    .about-sub {
+      font-size: 18px; line-height: 1.9; color: var(--text-muted);
+      text-align: center; max-width: 740px; margin: 0 auto 28px;
+    }
+    .redei-title {
+      font-family: 'Cinzel', serif; font-size: 15px;
+      color: var(--gold); letter-spacing: 4px;
+      text-align: center; margin: 40px 0 32px;
+    }
+    .redei-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .redei-card {
+      padding: 24px 20px; background: rgba(218,165,32,0.03);
+      border: 1px solid rgba(218,165,32,0.1); border-radius: 4px;
+      text-align: center;
+    }
+    .redei-letter {
+      font-family: 'Cinzel', serif; font-size: 34px;
+      font-weight: 900; color: var(--gold); margin-bottom: 2px;
+    }
+    .redei-word {
+      font-family: 'Cinzel', serif; font-size: 14px;
+      font-weight: 700; color: var(--text-light);
+      letter-spacing: 2px; margin-bottom: 8px;
+    }
+    .redei-desc {
+      font-size: 15px; color: var(--text-muted); line-height: 1.5;
+    }
+
+    /* ══════════════════════════════════════ */
+    /*  BELIEFS                              */
+    /* ══════════════════════════════════════ */
+    .beliefs { background: linear-gradient(180deg, var(--mid-blue) 0%, #0a1628 50%, var(--deep-blue) 100%); }
+    .beliefs-intro {
+      font-size: 18px; color: var(--text-muted); text-align: center;
+      max-width: 700px; margin: 0 auto 12px; line-height: 1.7;
+    }
+    .beliefs-docs {
+      font-family: 'Lora', serif; font-size: 12px;
+      color: rgba(218,165,32,0.4); text-align: center;
+      letter-spacing: 2px; margin-bottom: 40px;
+    }
+    .beliefs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+    }
+    .belief-card {
+      padding: 24px; background: rgba(10,20,50,0.5);
+      border: 1px solid rgba(218,165,32,0.06); border-radius: 4px;
+      border-left: 3px solid var(--gold); transition: border-color 0.3s;
+    }
+    .belief-card:hover { border-color: rgba(218,165,32,0.3); border-left-color: var(--gold); }
+    .belief-card h3 {
+      font-family: 'Cinzel', serif; font-size: 14px;
+      font-weight: 700; color: var(--gold);
+      letter-spacing: 1px; margin-bottom: 10px;
+    }
+    .belief-card p {
+      font-size: 16px; color: rgba(200,210,230,0.75); line-height: 1.6;
+    }
+
+    /* ══════════════════════════════════════ */
+    /*  PROGRAMS                             */
+    /* ══════════════════════════════════════ */
+    .programs { background: linear-gradient(180deg, var(--deep-blue) 0%, #071a33 50%, var(--mid-blue) 100%); }
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .program-card {
+      padding: 32px 28px; background: rgba(10,20,50,0.55);
+      border: 1px solid rgba(218,165,32,0.06); border-radius: 4px;
+      transition: all 0.4s;
+    }
+    .program-card:hover {
+      border-color: rgba(218,165,32,0.2);
+      background: rgba(218,165,32,0.03);
+    }
+    .program-icon { font-size: 28px; margin-bottom: 14px; }
+    .program-card h3 {
+      font-family: 'Cinzel', serif; font-size: 16px;
+      font-weight: 700; color: var(--gold);
+      letter-spacing: 1px; margin-bottom: 6px;
+    }
+    .program-schedule {
+      font-family: 'Lora', serif; font-size: 11px;
+      color: rgba(218,165,32,0.5); letter-spacing: 1px; margin-bottom: 12px;
+    }
+    .program-card p {
+      font-size: 16px; color: rgba(200,210,230,0.75);
+      line-height: 1.65; margin-bottom: 14px;
+    }
+    .program-verse {
+      font-family: 'Lora', serif; font-style: italic;
+      font-size: 12px; color: rgba(218,165,32,0.4); letter-spacing: 1px;
+    }
+    .unified-box {
+      text-align: center; margin-top: 50px; padding: 32px 24px;
+      background: rgba(218,165,32,0.03);
+      border: 1px solid rgba(218,165,32,0.1); border-radius: 4px;
+    }
+    .unified-box .label {
+      font-family: 'Cinzel', serif; font-size: 13px;
+      color: var(--gold); letter-spacing: 3px; margin-bottom: 8px;
+    }
+    .unified-box p { font-size: 17px; color: rgba(200,210,230,0.75); line-height: 1.8; }
+    .unified-box strong { color: var(--text-light); }
+
+    /* ══════════════════════════════════════ */
+    /*  VISION                               */
+    /* ══════════════════════════════════════ */
+    .vision { background: linear-gradient(180deg, var(--mid-blue) 0%, var(--deep-blue) 100%); }
+    .vision-glow {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 500px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(218,165,32,0.04), transparent 70%);
+      filter: blur(80px); pointer-events: none;
+    }
+    .vision blockquote {
+      font-family: 'EB Garamond', serif; font-size: 20px;
+      font-style: italic; color: var(--text-light);
+      text-align: center; line-height: 1.8; margin: 0 0 36px;
+    }
+    .vision-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    }
+    @media (max-width: 600px) { .vision-grid { grid-template-columns: 1fr; } }
+    .vision-item {
+      padding: 20px; background: rgba(218,165,32,0.03);
+      border: 1px solid rgba(218,165,32,0.08); border-radius: 4px;
+      display: flex; gap: 10px; align-items: flex-start;
+    }
+    .vision-star { color: var(--gold); font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+    .vision-item p { font-size: 16px; color: var(--text-body); line-height: 1.5; }
+
+    /* ══════════════════════════════════════ */
+    /*  GALLERY                              */
+    /* ══════════════════════════════════════ */
+    .gallery { background: linear-gradient(180deg, var(--deep-blue) 0%, #0a1628 100%); }
+    .gallery-intro {
+      font-size: 18px; color: var(--text-muted); text-align: center;
+      max-width: 600px; margin: 0 auto 40px; line-height: 1.7;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+    }
+    .gallery-card {
+      padding: 40px 24px; background: rgba(218,165,32,0.02);
+      border: 1px dashed rgba(218,165,32,0.15); border-radius: 4px;
+      text-align: center; min-height: 160px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+    }
+    .gallery-card .icon { font-size: 32px; margin-bottom: 12px; opacity: 0.4; }
+    .gallery-card h4 {
+      font-family: 'Cinzel', serif; font-size: 13px;
+      color: var(--gold); letter-spacing: 1px; margin-bottom: 6px;
+    }
+    .gallery-card span {
+      font-family: 'Lora', serif; font-size: 12px;
+      color: rgba(200,210,230,0.35); font-style: italic;
+    }
+    .events-box {
+      margin-top: 40px; padding: 32px; text-align: center;
+      border: 1px solid rgba(218,165,32,0.12); border-radius: 4px;
+      background: rgba(218,165,32,0.02);
+    }
+    .events-box .label {
+      font-family: 'Cinzel', serif; font-size: 14px;
+      color: var(--gold); letter-spacing: 3px; margin-bottom: 10px;
+    }
+    .events-box p {
+      font-size: 17px; color: var(--text-muted); line-height: 1.7;
+    }
+
+    /* ══════════════════════════════════════ */
+    /*  TESTIMONIALS                         */
+    /* ══════════════════════════════════════ */
+    .testimonials { background: linear-gradient(180deg, #0a1628, var(--deep-blue)); }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .testimonial-card {
+      padding: 28px; background: rgba(218,165,32,0.03);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 4px 4px 0;
+    }
+    .testimonial-card blockquote {
+      font-size: 16px; font-style: italic;
+      color: var(--text-muted); line-height: 1.7; margin-bottom: 14px;
+    }
+    .testimonial-card .name {
+      font-family: 'Cinzel', serif; font-size: 12px;
+      color: rgba(218,165,32,0.4);
+    }
+    .testimonial-card .location {
+      font-family: 'Lora', serif; font-size: 11px;
+      color: rgba(200,210,230,0.3);
+    }
+
+    /* ══════════════════════════════════════ */
+    /*  CONTACT                              */
+    /* ══════════════════════════════════════ */
+    .contact { background: linear-gradient(180deg, var(--deep-blue), #050e1f); }
+    .contact-text {
+      font-size: 18px; color: rgba(200,210,230,0.75);
+      text-align: center; line-height: 1.8; margin-bottom: 36px;
+    }
+    .contact-buttons {
+      display: flex; gap: 14px; justify-content: center;
+      flex-wrap: wrap; margin-bottom: 36px;
+    }
+    .contact-socials {
+      display: flex; gap: 30px; justify-content: center;
+      align-items: center;
+    }
+    .contact-socials a {
+      display: flex; align-items: center; gap: 8px;
+      color: var(--text-muted); font-family: 'Lora', serif; font-size: 14px;
+    }
+    .contact-socials a:hover { color: var(--gold); }
+    .contact-info {
+      margin-top: 40px; padding: 24px; text-align: center;
+      background: rgba(218,165,32,0.03);
+      border: 1px solid rgba(218,165,32,0.08); border-radius: 4px;
+    }
+    .contact-info p {
+      font-family: 'Lora', serif; font-size: 12px;
+      color: rgba(200,210,230,0.4); letter-spacing: 1px;
+    }
+
+    /* ══════════════════════════════════════ */
+    /*  FOOTER                               */
+    /* ══════════════════════════════════════ */
+    .footer {
+      padding: 36px 24px; background: #050e1f;
+      border-top: 1px solid rgba(218,165,32,0.08);
+      text-align: center;
+    }
+    .footer img { width: 50px; margin-bottom: 12px; opacity: 0.7; }
+    .footer .tagline {
+      font-family: 'EB Garamond', serif; font-style: italic;
+      font-size: 18px; color: var(--gold); margin-bottom: 6px;
+    }
+    .footer .copy {
+      font-family: 'Lora', serif; font-size: 11px;
+      color: rgba(200,210,230,0.3); letter-spacing: 2px; margin-bottom: 12px;
+    }
+    .footer-socials { display: flex; gap: 20px; justify-content: center; }
+    .footer-socials a { color: rgba(218,165,32,0.4); transition: color 0.3s; }
+    .footer-socials a:hover { color: var(--gold); }
+
+    /* ══════════════════════════════════════ */
+    /*  SVG ICONS                            */
+    /* ══════════════════════════════════════ */
+    .icon-svg { display: inline-block; vertical-align: middle; fill: currentColor; }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════ NAVIGATION ═══════════ -->
+  <nav class="nav" id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="nav-brand">
+        <img src="assets/logo.png" alt="The Life Ministries Logo">
+        <div class="nav-brand-text">
+          <h1>THE LIFE</h1>
+          <span>MINISTRIES</span>
+        </div>
+      </a>
+      <button class="mobile-toggle" onclick="toggleMenu()" aria-label="Menu">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" onclick="closeMenu()">Home</a></li>
+        <li><a href="#about" onclick="closeMenu()">About</a></li>
+        <li><a href="#beliefs" onclick="closeMenu()">Beliefs</a></li>
+        <li><a href="#programs" onclick="closeMenu()">Programs</a></li>
+        <li><a href="#vision" onclick="closeMenu()">Vision</a></li>
+        <li><a href="#gallery" onclick="closeMenu()">Gallery</a></li>
+        <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section class="hero" id="home">
+    <div class="hero-glow"></div>
+    <div class="hero-circle"></div>
+    <div class="hero-content">
+      <img src="assets/logo.png" alt="The Life Ministries" class="hero-logo">
+      <h2 class="hero-title">The Life<br>Ministries</h2>
+      <div class="hero-line"></div>
+      <p class="hero-tagline">&ldquo;Jesus is our Life&rdquo;</p>
+      <p class="hero-ref">Colossians 3:4 &nbsp;&bull;&nbsp; John 14:6</p>
+      <p class="hero-pillars">The Word &nbsp;&bull;&nbsp; The Spirit &nbsp;&bull;&nbsp; The Life</p>
+      <p class="hero-catholic">A Catholic Lay Ministry in Faithful Communion with the Church</p>
+      <div class="hero-buttons">
+        <a href="#about" class="btn btn-outline">Discover Our Mission</a>
+        <a href="#programs" class="btn btn-gold">Our Programs</a>
+      </div>
+      <div class="hero-socials">
+        <a href="#" title="Facebook" aria-label="Facebook"><svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+        <a href="#" title="YouTube" aria-label="YouTube"><svg class="icon-svg" width="22" height="22" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-mouse"><div class="scroll-dot"></div></div>
+    </div>
+  </section>
+
+  <!-- ═══════════ ABOUT ═══════════ -->
+  <section class="section about" id="about">
+    <div class="container-sm">
+      <div class="section-header fade-in">
+        <p class="section-label">About Us</p>
+        <h2 class="section-title">Who We Are</h2>
+        <div class="section-divider"></div>
+      </div>
+      <p class="about-text fade-in d1">The Life Ministries is a <strong>The Word and The Spirit-based Catholic lay ministry</strong> with a global mandate to proclaim Jesus Christ as <strong>The Life</strong>. We believe people are not created merely to exist, but to live the God-kind of life&mdash;full of purpose, power, and divine presence.</p>
+      <p class="about-sub fade-in d2">In faithful communion with the Catholic Church and drawing upon the Second Vatican Council&rsquo;s <em>Apostolicam Actuositatem</em>, we carry the divine life, presence, and glory of God to the nations and demonstrate the power of The Spirit of Life in every sphere of influence.</p>
+      <p class="redei-title fade-in d3">OUR MISSION &mdash; R.E.D.E.I.</p>
+      <div class="redei-grid">
+        <div class="redei-card fade-in d1"><div class="redei-letter">R</div><div class="redei-word">Reveal</div><p class="redei-desc">Jesus Christ as The Life to all nations and peoples.</p></div>
+        <div class="redei-card fade-in d2"><div class="redei-letter">E</div><div class="redei-word">Equip</div><p class="redei-desc">Believers for abundant, victorious, and transformative living.</p></div>
+        <div class="redei-card fade-in d3"><div class="redei-letter">D</div><div class="redei-word">Demonstrate</div><p class="redei-desc">The power and character of The Spirit of Life.</p></div>
+        <div class="redei-card fade-in d4"><div class="redei-letter">E</div><div class="redei-word">Engage</div><p class="redei-desc">Communities and cultures for kingdom transformation.</p></div>
+        <div class="redei-card fade-in d5"><div class="redei-letter">I</div><div class="redei-word">Impact</div><p class="redei-desc">Lives and nations with the God-kind of life.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ BELIEFS ═══════════ -->
+  <section class="section beliefs" id="beliefs">
+    <div class="container">
+      <div class="section-header fade-in">
+        <p class="section-label">Core Beliefs</p>
+        <h2 class="section-title">Statement of Faith</h2>
+        <div class="section-divider"></div>
+      </div>
+      <p class="beliefs-intro fade-in d1">The Life Ministries professes the Christian faith as taught by the Catholic Church, rooted in Sacred Scripture, Sacred Tradition, and the living Magisterium.</p>
+      <p class="beliefs-docs fade-in d2">Grounded in Apostolicam Actuositatem &bull; Lumen Gentium &bull; Ad Gentes Divinitus</p>
+      <div class="beliefs-grid">
+        <div class="belief-card fade-in"><h3>The Holy Trinity</h3><p>One God&mdash;Father, Son, and Holy Spirit&mdash;three Divine Persons, the source of all life.</p></div>
+        <div class="belief-card fade-in d1"><h3>Jesus Christ, The Life</h3><p>True God and true man, The Way, The Truth, and The Life. In Him alone is the fullness of life.</p></div>
+        <div class="belief-card fade-in d2"><h3>The Holy Spirit</h3><p>The Lord and Giver of life, who empowers, sanctifies, and guides the Church into all truth.</p></div>
+        <div class="belief-card fade-in d3"><h3>The Word of God</h3><p>The Holy Bible&mdash;inspired, inerrant, and living&mdash;together with Sacred Tradition, our supreme rule of faith.</p></div>
+        <div class="belief-card fade-in d4"><h3>The Catholic Church</h3><p>One, holy, catholic, and apostolic, founded by Christ upon the Apostles with Peter as its head.</p></div>
+        <div class="belief-card fade-in d5"><h3>The Sacraments</h3><p>Seven sacraments instituted by Christ, especially the Holy Eucharist&mdash;source and summit of Christian life.</p></div>
+        <div class="belief-card fade-in d6"><h3>Human Dignity</h3><p>Every person is created in God&rsquo;s image, called to live the God-kind of life, not merely to exist.</p></div>
+        <div class="belief-card fade-in"><h3>The Cross &amp; Redemption</h3><p>Through His passion, death, and resurrection, Christ conquered sin and death, opening the way to eternal life.</p></div>
+        <div class="belief-card fade-in d1"><h3>The Blessed Virgin Mary</h3><p>Mother of God, model of faith, conceived without sin, assumed body and soul into heavenly glory.</p></div>
+        <div class="belief-card fade-in d2"><h3>The Lay Apostolate</h3><p>Every baptized Christian shares in Christ&rsquo;s mission of evangelization, as affirmed by Vatican II.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ PROGRAMS ═══════════ -->
+  <section class="section programs" id="programs">
+    <div class="container">
+      <div class="section-header fade-in">
+        <p class="section-label">What We Do</p>
+        <h2 class="section-title">Ministry Programs</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="programs-grid">
+        <div class="program-card fade-in"><div class="program-icon">📖</div><h3>The Word of Life</h3><p class="program-schedule">Every Tuesday, 7:00 PM GMT</p><p>Radio preaching presenting the uncompromised Word of God. Proclaiming Christ as The Life and equipping listeners with truth that transforms.</p><span class="program-verse">Philippians 2:16</span></div>
+        <div class="program-card fade-in d1"><div class="program-icon">🌟</div><h3>Living the Life Today</h3><p class="program-schedule">Daily on Facebook &amp; YouTube</p><p>Social media initiative sharing scripture-rooted messages for daily living. Encouraging believers to live the God-kind of life in everyday contexts.</p><span class="program-verse">John 10:10</span></div>
+        <div class="program-card fade-in d2"><div class="program-icon">🔥</div><h3>The Life Prayer Hour</h3><p class="program-schedule">Weekly broadcast</p><p>Radio prayer program interceding for nations, communities, and individuals. Cultivating a culture of prayer and dependence on The Spirit.</p><span class="program-verse">Ephesians 6:18</span></div>
+        <div class="program-card fade-in d3"><div class="program-icon">✝️</div><h3>Cross of Christ Crusades</h3><p class="program-schedule">Special events</p><p>Evangelistic gatherings centered on the message of the Cross. Proclaiming the saving power of the Cross and calling souls to Christ.</p><span class="program-verse">1 Corinthians 1:18</span></div>
+        <div class="program-card fade-in d4"><div class="program-icon">👑</div><h3>Higher Life Glory Conference</h3><p class="program-schedule">Annual conference</p><p>Spirit-filled conference focused on beholding and becoming like Christ. Awakening believers to the glory of the higher life.</p><span class="program-verse">2 Corinthians 3:18</span></div>
+        <div class="program-card fade-in d5"><div class="program-icon">🏗️</div><h3>The Life Builders Program</h3><p class="program-schedule">Ongoing initiative</p><p>Economic empowerment equipping believers with skills, tools, and opportunities to rebuild lives and restore dignity.</p><span class="program-verse">Isaiah 61:4</span></div>
+      </div>
+      <div class="unified-box fade-in d6">
+        <p class="label">UNIFIED IDENTITY</p>
+        <p><strong>The Word</strong> → Preaching &amp; Teaching &nbsp;&bull;&nbsp; <strong>The Spirit</strong> → Prayer &amp; Empowerment &nbsp;&bull;&nbsp; <strong>The Life</strong> → Inspiration &amp; Transformation</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ VISION ═══════════ -->
+  <section class="section vision" id="vision">
+    <div class="vision-glow"></div>
+    <div class="container-sm" style="position:relative;z-index:2;">
+      <div class="section-header fade-in">
+        <p class="section-label">Our Vision</p>
+        <h2 class="section-title">The Life We Envision</h2>
+        <div class="section-divider"></div>
+      </div>
+      <blockquote class="fade-in d1">&ldquo;To see people across nations living the God-kind of life&mdash;restored, Spirit-filled, and transformed by Christ, manifesting His glory and not merely existing.&rdquo;</blockquote>
+      <div class="vision-grid">
+        <div class="vision-item fade-in d2"><span class="vision-star">✦</span><p>Individuals, families, and cultures transformed by His presence</p></div>
+        <div class="vision-item fade-in d3"><span class="vision-star">✦</span><p>Communities reflecting His kingdom values</p></div>
+        <div class="vision-item fade-in d4"><span class="vision-star">✦</span><p>Nations renewed by His truth and righteousness</p></div>
+        <div class="vision-item fade-in d5"><span class="vision-star">✦</span><p>The world experiencing the fullness of life in Him</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ GALLERY ═══════════ -->
+  <section class="section gallery" id="gallery">
+    <div class="container">
+      <div class="section-header fade-in">
+        <p class="section-label">Gallery &amp; Media</p>
+        <h2 class="section-title">Moments of Life</h2>
+        <div class="section-divider"></div>
+      </div>
+      <p class="gallery-intro fade-in d1">Photographs and highlights from our programs, events, crusades, and conferences&mdash;capturing the life and impact of The Life Ministries.</p>
+      <div class="gallery-grid">
+        <div class="gallery-card fade-in"><div class="icon">📷</div><h4>The Word of Life</h4><span>Photos coming soon</span></div>
+        <div class="gallery-card fade-in d1"><div class="icon">📷</div><h4>Cross of Christ Crusades</h4><span>Photos coming soon</span></div>
+        <div class="gallery-card fade-in d2"><div class="icon">📷</div><h4>Higher Life Glory Conference</h4><span>Photos coming soon</span></div>
+        <div class="gallery-card fade-in d3"><div class="icon">📷</div><h4>The Life Builders Program</h4><span>Photos coming soon</span></div>
+        <div class="gallery-card fade-in d4"><div class="icon">📷</div><h4>Living the Life Today</h4><span>Photos coming soon</span></div>
+        <div class="gallery-card fade-in d5"><div class="icon">📷</div><h4>The Life Prayer Hour</h4><span>Photos coming soon</span></div>
+      </div>
+      <div class="events-box fade-in d6">
+        <p class="label">UPCOMING EVENTS &amp; ANNOUNCEMENTS</p>
+        <p>Stay tuned for announcements about upcoming crusades, conferences, and special programs. Follow us on social media for the latest updates.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ TESTIMONIALS ═══════════ -->
+  <section class="section testimonials">
+    <div class="container-sm">
+      <div class="section-header fade-in">
+        <p class="section-label">Testimonials</p>
+        <h2 class="section-title">Lives Transformed</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card fade-in"><blockquote>&ldquo;Your testimony could be here. Share how The Life Ministries has impacted your life.&rdquo;</blockquote><p class="name">&mdash; Your Name</p><p class="location">Your City, Country</p></div>
+        <div class="testimonial-card fade-in d1"><blockquote>&ldquo;Share your story of transformation, healing, or spiritual growth through our programs.&rdquo;</blockquote><p class="name">&mdash; Your Name</p><p class="location">Your City, Country</p></div>
+        <div class="testimonial-card fade-in d2"><blockquote>&ldquo;Tell us how The Word, The Spirit, and The Life have changed your walk with Christ.&rdquo;</blockquote><p class="name">&mdash; Your Name</p><p class="location">Your City, Country</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ CONTACT ═══════════ -->
+  <section class="section contact" id="contact">
+    <div class="container-sm" style="text-align:center;">
+      <div class="section-header fade-in">
+        <p class="section-label">Connect With Us</p>
+        <h2 class="section-title">Join the Mission</h2>
+        <div class="section-divider"></div>
+      </div>
+      <p class="contact-text fade-in d1">Partner with us in prayer, giving, and service as we carry The Life, presence, and glory of God to the nations. Contact us through our official platforms.</p>
+      <div class="contact-buttons fade-in d2">
+        <a href="#" class="btn btn-gold">Partner With Us</a>
+        <a href="#" class="btn btn-outline">Watch on YouTube</a>
+      </div>
+      <div class="contact-socials fade-in d3">
+        <a href="#" aria-label="Facebook"><svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> Facebook</a>
+        <a href="#" aria-label="YouTube"><svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> YouTube</a>
+      </div>
+      <div class="contact-info fade-in d4">
+        <p>Email: [your email] &nbsp;&bull;&nbsp; Phone: [your phone] &nbsp;&bull;&nbsp; Location: [your location]</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer class="footer">
+    <img src="assets/logo.png" alt="TLM">
+    <p class="tagline">Jesus is our Life. Life to you!</p>
+    <p class="copy">&copy; 2026 The Life Ministries (TLM) &mdash; A Catholic Lay Ministry &mdash; All Rights Reserved</p>
+    <div class="footer-socials">
+      <a href="#" aria-label="Facebook"><svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+      <a href="#" aria-label="YouTube"><svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+    </div>
+  </footer>
+
+  <!-- ═══════════ JAVASCRIPT ═══════════ -->
+  <script>
+    // ─── Navigation scroll effect ───
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ─── Mobile menu ───
+    function toggleMenu() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+    function closeMenu() {
+      document.getElementById('navLinks').classList.remove('open');
+    }
+
+    // ─── Scroll animations (Intersection Observer) ───
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
